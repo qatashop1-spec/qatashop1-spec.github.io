@@ -20,175 +20,191 @@
   </script>
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: Arial, sans-serif;
       text-align: center;
       background: #111;
       color: white;
+      margin: 0;
+      padding: 20px 16px 40px;
     }
 
-    /* Banner lớn */
-    .banner-big img {
-      width: 100%;
-      max-width: 1000px;
-      border-radius: 12px;
-      cursor: pointer;
-      margin: 20px 0;
-    }
-
-    /* Grid cho banner nhỏ */
-    .banner-grid {
+    /* Lưới 4 cột (thêm đủ 12 ô sẽ tự chia thành 3 hàng đều nhau) */
+    .banner-grid-4 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 5px;
-      max-width: 600px;
-      margin: 20px auto;
-      justify-items: center;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      max-width: 1100px;
+      margin: 24px auto;
     }
 
-    .banner-grid img {
-      width: 100%;
-      max-width: 180px;  
-      height: auto;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    /* 2 banner vuông cuối cùng */
-    .banner-container {
-      display: flex;           
-      gap: 5px;               
-      justify-content: center; 
-      flex-wrap: wrap;         
-      margin: 20px 0;
-    }
-
-    .banner {
-      width: 35%;              
-      aspect-ratio: 1/1;      
+    .grid-item {
+      background: #1b1b1b;
+      border: 1px solid #2c2c2c;
+      border-radius: 12px;
       overflow: hidden;
-      border-radius: 10px;     
+      aspect-ratio: 16 / 10;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .banner img {
+    .grid-item:hover {
+      transform: translateY(-3px);
+      border-color: #f5c451;
+    }
+
+    .grid-item a {
+      display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;       
+    }
+
+    .grid-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
       cursor: pointer;
+    }
+
+    /* Tự co lại 2 cột trên tablet và 1 cột trên điện thoại */
+    @media (max-width: 900px) {
+      .banner-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .banner-grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .support-box {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 22px;
+      background: #222;
+      border-radius: 12px;
+      text-align: left;
     }
 
     footer {
-      font-size:0.85em;
-      margin-top:20px;
-      text-align:center;
-      background:#222;
-      color:white;
-      padding:10px;
-      border-radius:8px;
+      max-width: 1100px;
+      font-size: 0.85em;
+      margin: 20px auto 0;
+      text-align: center;
+      background: #222;
+      color: white;
+      padding: 12px;
+      border-radius: 10px;
+      word-break: break-all;
     }
 
     .disco {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9997;
-  background:
-    radial-gradient(circle at 20% 30%, rgba(255,0,0,.25), transparent 40%),
-    radial-gradient(circle at 80% 20%, rgba(0,255,255,.25), transparent 40%),
-    radial-gradient(circle at 50% 80%, rgba(255,255,0,.25), transparent 40%),
-    radial-gradient(circle at 70% 60%, rgba(255,0,255,.25), transparent 40%);
-  animation: discoMove 6s linear infinite;
-  mix-blend-mode: screen;
-}
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9997;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255,0,0,.25), transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(0,255,255,.25), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(255,255,0,.25), transparent 40%),
+        radial-gradient(circle at 70% 60%, rgba(255,0,255,.25), transparent 40%);
+      animation: discoMove 6s linear infinite;
+      mix-blend-mode: screen;
+    }
 
-@keyframes discoMove {
-  0%   { filter: hue-rotate(0deg); }
-  100% { filter: hue-rotate(360deg); }
-}
-</style>
+    @keyframes discoMove {
+      0%   { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+  </style>
 </head>
 <body>
   <h1>Hello World!👋</h1>
   <p>Welcome to 369 Origins. Wishing you a happy and lucky day!</p>
 
-  <div class="banner-big">
-    <a href="https://www.binance.com/vi/activity/binance-turns-9?ref=N587VO3T" target="_blank">
-      <img src="images/donate.png" alt="Donate Banner">
-    </a>
-  </div>
+  <!-- Lưới 4 cột x 3 hàng (hiện có 8 ô = 2 hàng, thêm 4 ô nữa là tròn 3 hàng) -->
+  <div class="banner-grid-4">
+    <!-- Hàng 1 -->
+    <div class="grid-item">
+      <a href="https://www.binance.com/vi/activity/binance-turns-9?ref=N587VO3T" target="_blank">
+        <img src="images/donate.png" alt="Donate Banner">
+      </a>
+    </div>
 
-  <div class="banner-big">
-    <a href="images/paypal2.png" target="_blank">
-      <img src="images/paypal2.png" alt="Donate Banner">
-    </a>
-  </div>
+    <div class="grid-item">
+      <a href="images/paypal2.png" target="_blank">
+        <img src="images/paypal2.png" alt="Donate Banner">
+      </a>
+    </div>
 
-  <div class="banner-big">
-    <a href="https://play.google.com/store/apps/details?id=com.misen.company" target="_blank">
-      <img src="images/369banner.png" alt="Donate Big Banner">
-    </a>
-  </div>
+    <div class="grid-item">
+      <a href="https://play.google.com/store/apps/details?id=com.misen.company" target="_blank">
+        <img src="images/369banner.png" alt="369 Origins Google Play">
+      </a>
+    </div>
 
-  <div class="banner-big">
-    <a href="https://369origins.blogspot.com/" target="_blank">
-      <img src="images/3692.png" alt="Website">
-    </a>
-  </div>
+    <div class="grid-item">
+      <a href="https://369origins.blogspot.com/" target="_blank">
+        <img src="images/3692.png" alt="Website">
+      </a>
+    </div>
 
-  <div class="banner-big">
-    <a href="https://play.google.com/store/apps/details?id=com.misen.company" target="_blank">
-      <img src="images/game1.png" alt="Donate Banner">
-    </a>
-  </div>
+    <!-- Hàng 2 -->
+    <div class="grid-item">
+      <a href="https://play.google.com/store/apps/details?id=com.misen.company" target="_blank">
+        <img src="images/game1.png" alt="Game Banner">
+      </a>
+    </div>
 
-  <!-- NUTRIENCE -->
-<div class="banner-big">
-  <a href="https://nutrience.vn/" target="_blank">
-    <img src="images/nu1.png" alt="Pet Food">
-  </a>
-</div>
-  
-  <!-- 2 banner vuông cuối cùng -->
-  <div class="banner-container">
-    <div class="banner banner-left">
+    <div class="grid-item">
+      <a href="https://nutrience.vn/" target="_blank">
+        <img src="images/nu1.png" alt="Pet Food">
+      </a>
+    </div>
+
+    <div class="grid-item">
       <a href="https://www.pinterest.com/qatashop1/" target="_blank">
-      <img src="images/qatashop.png" alt="Pinterest">
+        <img src="images/qatashop.png" alt="Pinterest">
+      </a>
     </div>
-    <div class="banner banner-right">
+
+    <div class="grid-item">
       <a href="https://www.youtube.com/channel/UCWSX3hctv5lYkiSjnMOwqhg" target="_blank">
-      <img src="images/you.png" alt="Youtube">
+        <img src="images/you.png" alt="Youtube">
+      </a>
     </div>
+
+    <!-- Hàng 3: Khi có thêm link/ảnh (ví dụ 2 link App Store iOS của 369 Origins và 369 Origins-Fortune), chỉ cần copy 1 khối <div class="grid-item">...</div> dán vào đây là tự lên đủ 3 hàng -->
   </div>
 
-  <div style="max-width:700px;margin:20px auto;padding:20px;background:#222;border-radius:10px;text-align:left;">
+  <div class="support-box">
+    <h2>📩 App Support</h2>
+    <p>If you need help with our application, please contact us:</p>
+    <p><b>Email:</b> 
+      <a href="mailto:qatashop1@gmail.com" style="color:#4da6ff;">
+        qatashop1@gmail.com
+      </a>
+    </p>
 
-  <h2>📩 App Support</h2>
+    <h3>❓ Frequently Asked Questions</h3>
+    <p><b>Q:</b> How do I play the game?<br>
+       <b>A:</b> Please follow the in-game tutorial.</p>
 
-  <p>If you need help with our application, please contact us:</p>
+    <p><b>Q:</b> I found a bug. What should I do?<br>
+       <b>A:</b> Please email us with screenshots.</p>
 
-  <p><b>Email:</b> 
-    <a href="mailto:qatashop1@gmail.com" style="color:#4da6ff;">
-      qatashop1@gmail.com
-    </a>
-  </p>
-
-  <h3>❓ Frequently Asked Questions</h3>
-
-  <p><b>Q:</b> How do I play the game?<br>
-     <b>A:</b> Please follow the in-game tutorial.</p>
-
-  <p><b>Q:</b> I found a bug. What should I do?<br>
-     <b>A:</b> Please email us with screenshots.</p>
-
-  <h3>🔒 Privacy Policy</h3>
-
-  <p>
-    This application does not collect, store, or share personal user data.
-    All gameplay data is stored locally on the device.
-  </p>
-
-</div>
-
+    <h3>🔒 Privacy Policy</h3>
+    <p>
+      This application does not collect, store, or share personal user data.
+      All gameplay data is stored locally on the device.
+    </p>
+  </div>
 
   <!-- Footer -->
   <footer>
@@ -199,61 +215,59 @@
   <div class="disco"></div>
   
   <!-- FIREWORK -->
-<canvas id="fireworks"></canvas>
+  <canvas id="fireworks"></canvas>
 
-<script>
-const canvas = document.getElementById("fireworks");
-const ctx = canvas.getContext("2d");
+  <script>
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
 
-function resize() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-resize();
-window.addEventListener("resize", resize);
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
 
-canvas.style.position = "fixed";
-canvas.style.top = 0;
-canvas.style.left = 0;
-canvas.style.pointerEvents = "none";
-canvas.style.zIndex = 9998;
+    canvas.style.position = "fixed";
+    canvas.style.top = 0;
+    canvas.style.left = 0;
+    canvas.style.pointerEvents = "none";
+    canvas.style.zIndex = 9998;
 
-let particles = [];
+    let particles = [];
 
-function random(min, max) {
-  return Math.random() * (max - min) + min;
-}
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
 
-function createFirework() {
-  const x = random(100, canvas.width - 100);
-  const y = random(100, canvas.height / 2);
-  for (let i = 0; i < 80; i++) {
-    particles.push({
-      x, y,
-      vx: random(-3, 3),
-      vy: random(-3, 3),
-      life: 60
-    });
-  }
-}
+    function createFirework() {
+      const x = random(100, canvas.width - 100);
+      const y = random(100, canvas.height / 2);
+      for (let i = 0; i < 80; i++) {
+        particles.push({
+          x, y,
+          vx: random(-3, 3),
+          vy: random(-3, 3),
+          life: 60
+        });
+      }
+    }
 
-function update() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  particles.forEach(p => {
-    p.x += p.vx;
-    p.y += p.vy;
-    p.life--;
-    ctx.fillStyle = "gold";
-    ctx.fillRect(p.x, p.y, 2, 2);
-  });
-  particles = particles.filter(p => p.life > 0);
-  requestAnimationFrame(update);
-}
+    function update() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+        ctx.fillStyle = "gold";
+        ctx.fillRect(p.x, p.y, 2, 2);
+      });
+      particles = particles.filter(p => p.life > 0);
+      requestAnimationFrame(update);
+    }
 
-setInterval(createFirework, 1200);
-update();
-</script>
-
-
+    setInterval(createFirework, 1200);
+    update();
+  </script>
 </body>
 </html>

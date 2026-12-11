@@ -33,7 +33,7 @@
       padding: 20px 16px 40px;
     }
 
-    /* Lưới 4 cột to hơn, không cắt chữ/QR */
+    /* Lưới 4 cột x 3 hàng = 12 ô */
     .banner-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -44,23 +44,30 @@
 
     .grid-item {
       background: #1b1b1b;
-      border: 1px solid #2c2c2c;
+      border: 2px solid #f5c451;
       border-radius: 12px;
       overflow: hidden;
       aspect-ratio: 16 / 10;
       padding: 6px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .grid-item:hover {
       transform: translateY(-3px);
-      border-color: #f5c451;
+      border-color: #ffe28a;
+      box-shadow: 0 0 12px rgba(245, 196, 81, 0.35);
     }
 
     .grid-item a {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
       height: 100%;
+      text-decoration: none;
+      color: #f5c451;
+      font-size: 0.9em;
+      font-weight: bold;
     }
 
     .grid-item img {
@@ -89,6 +96,7 @@
       margin: 24px auto;
       padding: 22px;
       background: #222;
+      border: 1px solid #f5c451;
       border-radius: 12px;
       text-align: left;
     }
@@ -99,6 +107,7 @@
       margin: 20px auto 0;
       text-align: center;
       background: #222;
+      border: 1px solid #f5c451;
       color: white;
       padding: 12px;
       border-radius: 10px;
@@ -129,9 +138,9 @@
   <h1>Hello World!👋</h1>
   <p>Welcome to 369 Origins. Wishing you a happy and lucky day!</p>
 
-  <!-- Lưới 4 cột x 3 hàng (hiện có 8 ô = 2 hàng, thêm 4 ô nữa là tròn 3 hàng) -->
+  <!-- Lưới 4 cột x 3 hàng = 12 ô -->
   <div class="banner-grid-4">
-    <!-- Hàng 1 -->
+    <!-- Hàng 1 (Ô 1 - 4) -->
     <div class="grid-item">
       <a href="https://www.binance.com/vi/activity/binance-turns-9?ref=N587VO3T" target="_blank">
         <img src="images/donate.png" alt="Donate Banner">
@@ -156,7 +165,7 @@
       </a>
     </div>
 
-    <!-- Hàng 2 -->
+    <!-- Hàng 2 (Ô 5 - 8) -->
     <div class="grid-item">
       <a href="https://play.google.com/store/apps/details?id=com.misen.company" target="_blank">
         <img src="images/game1.png" alt="Game Banner">
@@ -181,7 +190,22 @@
       </a>
     </div>
 
-    <!-- Hàng 3: Khi có thêm link/ảnh (ví dụ 2 link App Store iOS của 369 Origins và 369 Origins-Fortune), chỉ cần copy 1 khối <div class="grid-item">...</div> dán vào đây là tự lên đủ 3 hàng -->
+    <!-- Hàng 3 (Ô 9 - 12): Thay link và gắn ảnh vào từng ô khi sẵn sàng -->
+    <div class="grid-item">
+      <a href="#" target="_blank">Slot 09 (iOS / App)</a>
+    </div>
+
+    <div class="grid-item">
+      <a href="#" target="_blank">Slot 10 (Fortune / App)</a>
+    </div>
+
+    <div class="grid-item">
+      <a href="#" target="_blank">Slot 11</a>
+    </div>
+
+    <div class="grid-item">
+      <a href="#" target="_blank">Slot 12</a>
+    </div>
   </div>
 
   <div class="support-box">
